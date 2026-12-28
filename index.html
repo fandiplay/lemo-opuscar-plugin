@@ -35,7 +35,7 @@ body{overflow-x:hidden}
 <div id="viewer"><div id="bar"><button id="close">✕ Tutup</button><b id="name"></b>
 <select id="aspect"><option>9:16</option><option>16:9</option></select>
 <button id="promptBtn">Salin prompt</button><button data-t="0.25">Awal</button><button data-t="0.5">Tengah</button><button data-t="0.85">Akhir</button></div>
-<div id="stage"><div id="box" class="tall"><iframe id="frame" title="preview"></iframe></div></div>
+<div id="stage"><div id="box" class="tall"><video id="frame" controls playsinline loop preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000"></video></iframe></div></div>
 <div id="bar"><span id="sec">0.0s</span><input id="time" type="range" min="0" max="1000" value="500"></div>
 <div id="modal"><div id="sheet"><b>Buat prompt</b>
 <label>Cerita</label><textarea id="fCerita" rows="3" placeholder="mis. 3 negara kecil tersembunyi di dalam negara lain"></textarea>
@@ -43,7 +43,7 @@ body{overflow-x:hidden}
 <label>Prompt</label><textarea id="fPrompt" rows="6" readonly></textarea>
 <div id="row"><button id="cancelBtn">Batal</button><button id="copyBtn">Salin</button></div>
 <small id="copied"></small></div></div>
-<small>Preview jalan kayak video. Geser slider buat berhenti di satu frame.</small></div>
+<small>Video demo resmi Lemo-Opuscar by Lemomo (LemoLab), CC BY 4.0. Geser slider buat lompat.</small></div>
 <script>
 const STYLES=[["caption-news", "Caption News"], ["newsreel", "1920s Newsreel"], ["countdown", "Live Countdown Split-screen"], ["city-symphony", "City Symphony"], ["visual-investigation", "Visual Investigation"], ["kino-montage", "Constructivist Montage"], ["telestrator", "Sports Telestrator"], ["news-package", "Broadcast News Package"], ["crayon-book", "Crayon Picture Book"], ["watercolor", "Watercolor Brush"], ["impasto", "Impasto Oil Painting"], ["urban-sketch", "Urban Sketch \u00b7 Pen & Wash"], ["colored-pencil", "Colored-Pencil Science Illustration"], ["one-line", "One-line Drawing"], ["whiteboard", "Whiteboard Explainer"], ["chalkboard", "Chalkboard"], ["sketchnote", "Sketchnote"], ["stick-explainer", "Stick-figure Explainer"], ["ipad-sketch", "Tablet Sketch Explainer"], ["marker-paper", "Marker on Paper"], ["ink-wash", "Chinese Ink Wash"], ["shadow-puppet", "Shadow Puppetry"], ["ukiyoe", "Ukiyo-e"], ["papercut-red", "Red Paper-cut"], ["paper-lantern", "Paper-cut Lightbox"], ["stained-glass", "Stained Glass"], ["gilded-illumination", "Gilded Illumination"], ["risograph", "Risograph Print"], ["halftone-dossier", "Halftone Dossier"], ["woodcut", "Woodcut Print"], ["engraving", "Copperplate Engraving"], ["silkscreen-poster", "Silkscreen Travel Poster"], ["printed-long-take", "Scratchboard Long Take"], ["pop-art", "Pop Art"], ["vintage-collage", "Vintage Engraving Collage"], ["swiss-motion", "Swiss Motion Graphics"], ["spy-titles", "60s Spy Title Sequence"], ["art-deco", "Art Deco"], ["pictogram-motion", "Pictogram Motion"], ["bauhaus-shapes", "Bauhaus Shapes"], ["flat-space-explainer", "Scale Zoom Explainer"], ["text-flash-cuts", "Text Flash Cuts \u2726"], ["silhouette-rhythm", "Silhouette Rhythm"], ["blueprint", "Blueprint"], ["iso-infographic", "Isometric Infographic"], ["teardown", "Exploded Teardown"], ["hardcore-info", "Line-Art Cutaway"], ["precise-mechanism", "Color-Coded Mechanism"], ["instruction-manual", "Instruction Manual Art"], ["pen-plotter", "Pen Plotter"], ["assembly-line-diagram", "Assembly-Line Diagram"], ["rubber-hose", "1930s Rubber Hose Cartoon"], ["cel-anime-80s", "80s Cel Anime"], ["scifi-toon", "Sci-Fi Sitcom Toon"], ["midcentury-toon", "Mid-century Cartoon"], ["comic-history", "Comic History Cartoon \u2726"], ["manga-panels", "Manga Panels \u2726"], ["pixel-rpg", "16-bit Pixel RPG"], ["hd-2d", "2.5D Pixel Art"], ["microgame", "Microgame Frenzy"], ["game-show", "Rhythm Game Show"], ["ascii-crt", "CRT ASCII Terminal"], ["silent-film", "1920s Silent Film"], ["backrooms", "Liminal Found Footage"], ["scratch-film", "Scratch Film"], ["double-exposure", "Double Exposure"], ["dark-keynote", "Dark Tech Keynote"], ["living-screencast", "Mascot Screencast"], ["hologram-hud", "Sci-fi Hologram HUD"], ["desktop-flythrough", "Tabletop App Flythrough"], ["spreadsheet", "Spreadsheet Film"], ["one-bit-dither", "1-bit Dither"], ["circuit-board", "Circuit Board"], ["firefly-pointillism", "Firefly Pointillism"], ["flow-field", "Flow-field Wind Lines"], ["oscilloscope-math", "Oscilloscope Math"], ["neon-tubes", "Neon Tubes"], ["brick-toy", "Brick Toy"], ["paper-popup", "Paper Pop-up Book"], ["tilt-shift", "Tilt-Shift Miniature"], ["lowpoly-island", "Low-poly Isometric Island"], ["glass-product", "Glass Product Render"], ["memphis-diorama", "Memphis Diorama"], ["isometric-picture-book", "Isometric People Scene"], ["crayon-world", "Crayon World 3D"], ["satellite-briefing", "Satellite Briefing"], ["briefing-board", "Engineering Briefing Board"], ["lidar-survey", "LiDAR Survey"], ["microscope", "Under the Microscope"], ["archive-lighttable", "Archive Light Table"], ["security-xray", "Security X-ray"], ["dark-documentary", "Radar Sweep Documentary"], ["thermal-camera", "Thermal Camera"], ["dataviz", "Data Storytelling"], ["white-model", "Projection-Mapped Model"], ["data-physical", "Data Physicalization"], ["transit-map", "Transit Map"], ["map-explainer", "3D Map Explainer"], ["pip-simulation", "Blob Simulation"]];
 const list=document.getElementById('list'),q=document.getElementById('q');
@@ -66,27 +66,19 @@ const viewer=document.getElementById('viewer'),frame=document.getElementById('fr
 time=document.getElementById('time'),sec=document.getElementById('sec'),aspect=document.getElementById('aspect');
 let slug='',dur=15,timer=0;
 function seek(){const t=dur*time.value/1000;sec.textContent=t.toFixed(1)+'s / '+dur.toFixed(1)+'s';
- try{(frame.contentWindow.render||frame.contentWindow.seekTo).call(frame.contentWindow,t)}catch(e){}}
-let anim=true;
-function load(){anim=true;frame.src='styles/'+slug+'.html?aspect='+aspect.value+'&hud=0';
- frame.onload=()=>{let n=0;const iv=setInterval(()=>{try{
-  if(frame.contentWindow.READY||(++n>30&&frame.contentWindow.DUR)){clearInterval(iv);dur=frame.contentWindow.DUR||15;fit();sec.textContent='▶ animasi jalan · '+dur.toFixed(1)+'s';
-  const t0=performance.now();const drive=()=>{if(!anim||viewer.style.display==='none')return;
-   try{const w=frame.contentWindow;const tt=((performance.now()-t0)/1000)%dur;
-   (w.render||w.seekTo).call(w,tt)}catch(e){}
-   requestAnimationFrame(drive)};requestAnimationFrame(drive)}
-  else if(n>100){clearInterval(iv);sec.textContent='Style ini butuh aset eksternal, frame tidak tampil'}}catch(e){clearInterval(iv)}},100)}}
+ try{frame.currentTime=t}catch(e){}}
+function load(){anim=true;fit();
+ frame.src='https://lemomo-ai.github.io/lemo-opuscar-films/'+slug+'.mp4';
+ frame.onloadedmetadata=()=>{dur=frame.duration||15;sec.textContent='▶ video demo · '+dur.toFixed(1)+'s';frame.play().catch(()=>{})};
+ frame.onerror=()=>{sec.textContent='Video demo tidak tersedia untuk style ini'}}
 function open(s,title){slug=s;document.getElementById('name').textContent=title+' · '+s;
  viewer.style.display='flex';time.value=500;load()}
-document.getElementById('close').onclick=()=>{viewer.style.display='none';frame.src='about:blank'};
+document.getElementById('close').onclick=()=>{viewer.style.display='none';frame.pause();frame.removeAttribute('src');frame.load()};
 const box=document.getElementById('box');
-function fit(){box.className=aspect.value==='9:16'?'tall':'wide';
- const W=aspect.value==='9:16'?1080:1920,H=aspect.value==='9:16'?1920:1080;
- requestAnimationFrame(()=>{const s=box.clientWidth/W;
-  frame.style.width=W+'px';frame.style.height=H+'px';frame.style.transform='scale('+s+')'})}
+function fit(){box.className=aspect.value==='9:16'?'tall':'wide'}
 addEventListener('resize',fit)
-aspect.onchange=()=>{fit();load()};fit();
-time.oninput=()=>{if(anim){anim=false;frame.src='styles/'+slug+'.html?aspect='+aspect.value+'&capture=1&hud=0';frame.onload=()=>seek()}else seek()};
+aspect.onchange=fit;
+time.oninput=seek;
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{time.value=b.dataset.t*1000;seek()});
 const modal=document.getElementById('modal'),fCerita=document.getElementById('fCerita'),
 fDurasi=document.getElementById('fDurasi'),fPrompt=document.getElementById('fPrompt'),
