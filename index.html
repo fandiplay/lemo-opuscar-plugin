@@ -14,8 +14,8 @@ h1{font-size:18px;margin:0 0 8px}input{width:100%;padding:11px;border-radius:10p
 #bar b{flex:1;min-width:140px}button,select{background:#1c2940;color:#fff;border:1px solid #33415c;border-radius:9px;padding:9px 12px}
 #stage{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0}
 #box{border:1px solid #33415c;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.6)}
-#box.wide{width:min(100%,calc((100dvh - 190px)*16/9));aspect-ratio:16/9}
-#box.tall{height:min(100%,calc((100vw - 20px)*16/9));aspect-ratio:9/16}
+#box{width:min(100%,calc((100dvh - 190px)*16/9));aspect-ratio:16/9}
+#soundBtn{display:none;background:#2563eb;border-color:#2563eb;font-weight:700}
 iframe{border:0;display:block;background:#000;transform-origin:top left}
 #time{flex:1;min-width:140px}small{color:#93a4bd;padding:0 12px 10px}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:5;padding:14px}
@@ -33,9 +33,9 @@ body{overflow-x:hidden}
 <input id="q" placeholder="Cari style… mis. border, macbook, senate"><div id="cats"></div></header>
 <div id="list"></div>
 <div id="viewer"><div id="bar"><button id="close">✕ Tutup</button><b id="name"></b>
-<select id="aspect"><option>9:16</option><option>16:9</option></select>
+<select id="aspect" title="Format prompt"><option selected>16:9</option><option>9:16</option></select><button id="soundBtn">🔊 Nyalakan suara</button>
 <button id="promptBtn">Salin prompt</button><button data-t="0.25">Awal</button><button data-t="0.5">Tengah</button><button data-t="0.85">Akhir</button></div>
-<div id="stage"><div id="box" class="tall"><video id="frame" controls muted autoplay playsinline loop preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#000"></video></iframe></div></div>
+<div id="stage"><div id="box"><video id="frame" controls autoplay playsinline loop preload="auto" style="width:100%;height:100%;object-fit:contain;background:#000"></video></div></div>
 <div id="bar"><span id="sec">0.0s</span><input id="time" type="range" min="0" max="1000" value="500"></div>
 <div id="modal"><div id="sheet"><b>Buat prompt</b>
 <label>Cerita</label><textarea id="fCerita" rows="3" placeholder="mis. 3 negara kecil tersembunyi di dalam negara lain"></textarea>
@@ -63,21 +63,27 @@ function draw(){const s=q.value.toLowerCase();list.innerHTML='';
   b.querySelector('span').textContent=slug;b.onclick=()=>open(slug,title);list.appendChild(b)})}
 q.oninput=draw;draw();
 const viewer=document.getElementById('viewer'),frame=document.getElementById('frame'),
-time=document.getElementById('time'),sec=document.getElementById('sec'),aspect=document.getElementById('aspect');
+time=document.getElementById('time'),sec=document.getElementById('sec'),aspect=document.getElementById('aspect'),soundBtn=document.getElementById('soundBtn');
 let slug='',dur=15,timer=0;
 function seek(){const t=dur*time.value/1000;sec.textContent=t.toFixed(1)+'s / '+dur.toFixed(1)+'s';
  try{frame.currentTime=t}catch(e){}}
-function load(){anim=true;fit();
+function playWithSound(){frame.muted=false;frame.volume=1;
+ const p=frame.play();if(p)p.then(()=>{soundBtn.style.display='none'}).catch(()=>{soundBtn.style.display='block'})}
+soundBtn.onclick=playWithSound;
+viewer.addEventListener('pointerdown',()=>{if(frame.paused)playWithSound()});
+function load(){fit();soundBtn.style.display='none';
  frame.src='https://lemomo-ai.github.io/lemo-opuscar-films/'+slug+'.mp4';
- frame.onloadedmetadata=()=>{dur=frame.duration||15;sec.textContent='▶ video demo · '+dur.toFixed(1)+'s';frame.play().catch(()=>{})};
+ playWithSound();
+ frame.onloadedmetadata=()=>{dur=frame.duration||15;sec.textContent='▶ 🔊 video demo · '+dur.toFixed(1)+'s';playWithSound()};
+ frame.oncanplay=playWithSound;
  frame.onerror=()=>{sec.textContent='Video demo tidak tersedia untuk style ini'}}
 function open(s,title){slug=s;document.getElementById('name').textContent=title+' · '+s;
  viewer.style.display='flex';time.value=500;load()}
 document.getElementById('close').onclick=()=>{viewer.style.display='none';frame.pause();frame.removeAttribute('src');frame.load()};
 const box=document.getElementById('box');
-function fit(){box.className=aspect.value==='9:16'?'tall':'wide'}
+function fit(){box.style.aspectRatio='16/9'}
 addEventListener('resize',fit)
-aspect.onchange=fit;
+aspect.onchange=buildPrompt;
 time.oninput=seek;
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{time.value=b.dataset.t*1000;seek()});
 const modal=document.getElementById('modal'),fCerita=document.getElementById('fCerita'),
