@@ -10,8 +10,11 @@ Yang dibuang dari repo asal: galeri docs, styleboard, poster/stills, musik/voice
 bawaan, build script demo, README bahasa lain. Yang dipertahankan: 99 style, core yang
 dipakai demo, style guide tertanam di tiap HTML.
 
-Keterbatasan jujur: font dan aset biner besar demo tidak ditanam (fallback font sistem;
-style yang butuh foto/model eksternal bisa tampil beda/kosong). Dua style
+Keterbatasan jujur: font dan sebagian aset biner demo tidak ditanam (fallback font
+sistem; style yang butuh foto/model eksternal bisa tampil beda/kosong).
+Pengecualian: Archive Light Table aset teksturnya ditanam (versi ringan dari scan
+public-domain Library of Congress + telegram Wikimedia Commons, kredit lengkap di
+CREDITS tertanam di styles/archive-lighttable.html), jadi preview-nya tampil penuh. Dua style
 (firefly-pointillism, oscilloscope-math) demo aslinya Python, HTML-nya style guide saja.
 
 ## Lisensi — baca sebelum jual
