@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Preview Style Explainer Video</title>
+<title>Preview Style Lemo-Opuscar</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0f17;color:#eef2f7}
 header{position:sticky;top:0;background:#0b0f17;padding:12px;border-bottom:1px solid #263145;z-index:2}
@@ -70,12 +70,12 @@ function seek(){const t=dur*time.value/1000;sec.textContent=t.toFixed(1)+'s / '+
 let anim=true;
 function load(){anim=true;frame.src='styles/'+slug+'.html?aspect='+aspect.value+'&hud=0';
  frame.onload=()=>{let n=0;const iv=setInterval(()=>{try{
-  if(frame.contentWindow.READY){clearInterval(iv);dur=frame.contentWindow.DUR||15;fit();sec.textContent='▶ animasi jalan · '+dur.toFixed(1)+'s';
+  if(frame.contentWindow.READY||(++n>30&&frame.contentWindow.DUR)){clearInterval(iv);dur=frame.contentWindow.DUR||15;fit();sec.textContent='▶ animasi jalan · '+dur.toFixed(1)+'s';
   const t0=performance.now();const drive=()=>{if(!anim||viewer.style.display==='none')return;
    try{const w=frame.contentWindow;const tt=((performance.now()-t0)/1000)%dur;
    (w.render||w.seekTo).call(w,tt)}catch(e){}
    requestAnimationFrame(drive)};requestAnimationFrame(drive)}
-  else if(++n>100)clearInterval(iv)}catch(e){clearInterval(iv)}},100)}}
+  else if(n>100){clearInterval(iv);sec.textContent='Style ini butuh aset eksternal, frame tidak tampil'}}catch(e){clearInterval(iv)}},100)}}
 function open(s,title){slug=s;document.getElementById('name').textContent=title+' · '+s;
  viewer.style.display='flex';time.value=500;load()}
 document.getElementById('close').onclick=()=>{viewer.style.display='none';frame.src='about:blank'};
