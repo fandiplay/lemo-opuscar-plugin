@@ -1,6 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Preview Style Lemo-Opuscar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0f17;color:#eef2f7}
 header{position:sticky;top:0;background:#0b0f17;padding:12px;border-bottom:1px solid #263145;z-index:2}
@@ -16,10 +17,6 @@ h1{font-size:18px;margin:0 0 8px}input{width:100%;padding:11px;border-radius:10p
 #box{border:1px solid #33415c;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 #box{width:min(100%,calc((100dvh - 190px)*16/9));aspect-ratio:16/9}
 #soundBtn{display:none;background:#2563eb;border-color:#2563eb;font-weight:700}
-#topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-#lang{display:flex;gap:6px}.langBtn{padding:7px 12px;border-radius:999px;font-weight:700}.langBtn.on{background:#2563eb;border-color:#2563eb}
-#gh{color:#eef2f7;text-decoration:none;border:1px solid #33415c;background:#1c2940;border-radius:999px;padding:7px 12px;font-weight:700}
-#promptRow{padding:10px 12px 0}#promptBtn{display:block;width:100%;padding:14px 12px;font-size:16px;font-weight:700;background:#2563eb;border-color:#2563eb}
 iframe{border:0;display:block;background:#000;transform-origin:top left}
 #time{flex:1;min-width:140px}small{color:#93a4bd;padding:0 12px 10px}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:5;padding:14px}
@@ -32,6 +29,60 @@ body{overflow-x:hidden}
 #cats::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;white-space:nowrap;border-radius:999px;padding:7px 12px;font-size:13px;background:#1b2638;border:1px solid #33415c;color:#eef2f7;cursor:pointer}
 .chip.on{background:#2563eb;border-color:#2563eb}
+
+/* ===== Skin: dark editorial / letterpress ===== */
+:root{color-scheme:dark;--ink:#191613;--coal:#211d19;--paper:#e9e2d3;--mute:#a39a8a;--rule:rgba(233,226,211,.18);--amber:#c9a46a;
+--serif:'Instrument Serif','Iowan Old Style',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .91 0 0 0 0 .88 0 0 0 0 .82 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+--wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .22' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .68 0 0 0 0 .5 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E")}
+body{background:var(--ink);color:var(--paper);font-family:var(--mono)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--grain),var(--wood),
+radial-gradient(90% 55% at 88% 8%,rgba(176,104,52,.34),transparent 70%),
+radial-gradient(70% 60% at 5% 75%,rgba(112,104,82,.28),transparent 70%),
+radial-gradient(130% 100% at 50% 40%,#2b251f,#100e0c)}
+header{background:var(--grain),rgba(25,22,19,.95);border-bottom:1px solid var(--paper);padding:24px 16px 8px}
+header::before{content:"";position:absolute;left:0;right:0;top:6px;height:8px;background:repeating-linear-gradient(90deg,var(--rule) 0 9px,transparent 9px 18px)}
+h1{font:italic 400 clamp(28px,6vw,52px)/1.02 var(--serif);letter-spacing:-.01em;margin:0 0 12px;text-shadow:0 1px 0 #000,0 -1px 0 rgba(233,226,211,.15)}
+input,#sheet textarea,#sheet input{font-family:var(--mono);background:transparent;color:var(--paper);border:0;border-bottom:1px solid var(--rule);border-radius:0}
+#cats{gap:0;padding:8px 0 0}
+.chip,.chip.on{background:none;border:0;border-right:1px solid var(--rule);border-radius:0;color:var(--mute);font:12px var(--mono);padding:8px 12px}
+.chip.on{color:var(--paper);font:italic 18px/1 var(--serif);box-shadow:inset 0 -2px var(--amber)}
+#list{gap:0;padding:0;margin:16px 12px;border-top:1px solid var(--rule);border-left:1px solid var(--rule);counter-reset:n}
+.card{counter-increment:n;background:rgba(25,22,19,.62);border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);border-radius:0;padding:10px;font-family:var(--mono);display:flex;flex-direction:column;justify-content:flex-start}
+.card::before{content:counter(n,decimal-leading-zero);font-size:10px;color:var(--mute);padding-bottom:8px}
+.card:hover{background:var(--coal)}.card:hover b{font-style:italic}
+.thumb{border-radius:0;flex:none;outline:1px solid var(--rule);margin-bottom:10px}
+.card b{font:400 20px/1.1 var(--serif);margin-bottom:8px}
+.card span{font-size:10px;color:var(--mute);border-top:1px solid var(--rule);padding-top:6px}
+button,select{font:12px var(--mono);background:transparent;color:var(--paper);border:1px solid var(--rule);border-radius:0;cursor:pointer}
+button:hover{border-color:var(--paper)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+#soundBtn,#copyBtn{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+#viewer{background:var(--grain),radial-gradient(120% 90% at 50% 40%,#29231d,#0f0d0b)}
+#bar{border-bottom:1px solid var(--rule)}
+#bar b{font:italic 400 24px/1.1 var(--serif)}
+#box{border:1px solid var(--rule);border-radius:0;box-shadow:0 24px 70px #000}
+#timebar{position:relative;border-top:1px solid var(--rule);padding:18px 12px}
+#timebar::before,#timebar::after{content:"";position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(90deg,var(--rule) 0 8px,transparent 8px 16px)}
+#timebar::before{top:4px}#timebar::after{bottom:4px}
+#sec{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+#time{-webkit-appearance:none;appearance:none;height:28px;padding:0;border:0;background:repeating-linear-gradient(90deg,var(--mute) 0 1px,transparent 1px 10%) bottom/100% 10px no-repeat,linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
+#time::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:28px;background:var(--amber)}
+#time::-moz-range-thumb{width:3px;height:28px;border:0;border-radius:0;background:var(--amber)}
+small{font-size:10px;color:var(--mute)}
+#viewer>small{padding-top:8px}
+#modal{background:rgba(12,10,9,.82)}
+#sheet{background:var(--grain),var(--coal);border:1px solid var(--paper);border-radius:0;padding:20px;max-height:100%;overflow:auto}
+#sheet>b{font:italic 400 30px/1 var(--serif)}
+#sheet label{font-size:11px;color:var(--mute);margin-top:6px}
+#sheet textarea,#sheet input{font-size:14px}
+#topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#lang{display:flex;gap:0}.langBtn{border-right:0}.langBtn:last-child{border-right:1px solid var(--rule)}
+.langBtn.on{background:var(--paper);color:var(--ink)}
+#gh{color:var(--paper);text-decoration:none;border:1px solid var(--rule);padding:9px 12px;font:12px var(--mono)}
+#gh:hover{border-color:var(--paper)}
+#promptRow{padding:12px 12px 0}.bar2{display:flex;gap:8px;align-items:center;padding:10px;flex-wrap:wrap}
+#promptBtn{display:block;width:100%;padding:14px 12px;font:italic 400 22px/1 var(--serif);background:var(--paper);border-color:var(--paper);color:var(--ink)}
 </style></head><body>
 <header><div id="topbar"><div id="lang"><button class="langBtn" id="langId">Indonesia</button><button class="langBtn" id="langEn">English</button></div><a id="gh" href="https://github.com/fandiplay/lemo-opuscar-plugin" target="_blank" rel="noopener">GitHub ↗</a></div><h1 id="title">Preview 99 Style — tap satu, lihat animasinya</h1>
 <input id="q" placeholder="Cari style… mis. border, macbook, senate"><div id="cats"></div></header>
@@ -41,7 +92,7 @@ body{overflow-x:hidden}
 <button data-t="0.25" id="btnStart">Awal</button><button data-t="0.5" id="btnMid">Tengah</button><button data-t="0.85" id="btnEnd">Akhir</button></div>
 <div id="stage"><div id="box"><video id="frame" controls autoplay playsinline loop preload="auto" style="width:100%;height:100%;object-fit:contain;background:#000"></video></div></div>
 <div id="promptRow"><button id="promptBtn">Salin prompt</button></div>
-<div id="bar"><span id="sec">0.0s</span><input id="time" type="range" min="0" max="1000" value="500"></div>
+<div id="timebar" class="bar2"><span id="sec">0.0s</span><input id="time" type="range" min="0" max="1000" value="500"></div>
 <div id="modal"><div id="sheet"><b id="sheetTitle">Buat prompt</b>
 <label id="labelStory">Cerita</label><textarea id="fCerita" rows="3" placeholder="mis. 3 negara kecil tersembunyi di dalam negara lain"></textarea>
 <label id="labelDur">Durasi (detik)</label><input id="fDurasi" type="number" min="5" max="300" value="30">
