@@ -1,7 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Preview Style Lemo-Opuscar</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#0b0f17;color:#eef2f7}
 header{position:sticky;top:0;background:#0b0f17;padding:12px;border-bottom:1px solid #263145;z-index:2}
@@ -17,6 +16,10 @@ h1{font-size:18px;margin:0 0 8px}input{width:100%;padding:11px;border-radius:10p
 #box{border:1px solid #33415c;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 #box{width:min(100%,calc((100dvh - 190px)*16/9));aspect-ratio:16/9}
 #soundBtn{display:none;background:#2563eb;border-color:#2563eb;font-weight:700}
+#topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#lang{display:flex;gap:6px}.langBtn{padding:7px 12px;border-radius:999px;font-weight:700}.langBtn.on{background:#2563eb;border-color:#2563eb}
+#gh{color:#eef2f7;text-decoration:none;border:1px solid #33415c;background:#1c2940;border-radius:999px;padding:7px 12px;font-weight:700}
+#promptRow{padding:10px 12px 0}#promptBtn{display:block;width:100%;padding:14px 12px;font-size:16px;font-weight:700;background:#2563eb;border-color:#2563eb}
 iframe{border:0;display:block;background:#000;transform-origin:top left}
 #time{flex:1;min-width:140px}small{color:#93a4bd;padding:0 12px 10px}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:5;padding:14px}
@@ -29,77 +32,36 @@ body{overflow-x:hidden}
 #cats::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;white-space:nowrap;border-radius:999px;padding:7px 12px;font-size:13px;background:#1b2638;border:1px solid #33415c;color:#eef2f7;cursor:pointer}
 .chip.on{background:#2563eb;border-color:#2563eb}
-
-/* ===== Skin: dark editorial / letterpress ===== */
-:root{color-scheme:dark;--ink:#191613;--coal:#211d19;--paper:#e9e2d3;--mute:#a39a8a;--rule:rgba(233,226,211,.18);--amber:#c9a46a;
---serif:'Instrument Serif','Iowan Old Style',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
---grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .91 0 0 0 0 .88 0 0 0 0 .82 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
---wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .22' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .68 0 0 0 0 .5 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E")}
-body{background:var(--ink);color:var(--paper);font-family:var(--mono)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--grain),var(--wood),
-radial-gradient(90% 55% at 88% 8%,rgba(176,104,52,.34),transparent 70%),
-radial-gradient(70% 60% at 5% 75%,rgba(112,104,82,.28),transparent 70%),
-radial-gradient(130% 100% at 50% 40%,#2b251f,#100e0c)}
-header{background:var(--grain),rgba(25,22,19,.95);border-bottom:1px solid var(--paper);padding:24px 16px 8px}
-header::before{content:"";position:absolute;left:0;right:0;top:6px;height:8px;background:repeating-linear-gradient(90deg,var(--rule) 0 9px,transparent 9px 18px)}
-h1{font:italic 400 clamp(28px,6vw,52px)/1.02 var(--serif);letter-spacing:-.01em;margin:0 0 12px;text-shadow:0 1px 0 #000,0 -1px 0 rgba(233,226,211,.15)}
-input,#sheet textarea,#sheet input{font-family:var(--mono);background:transparent;color:var(--paper);border:0;border-bottom:1px solid var(--rule);border-radius:0}
-#cats{gap:0;padding:8px 0 0}
-.chip,.chip.on{background:none;border:0;border-right:1px solid var(--rule);border-radius:0;color:var(--mute);font:12px var(--mono);padding:8px 12px}
-.chip.on{color:var(--paper);font:italic 18px/1 var(--serif);box-shadow:inset 0 -2px var(--amber)}
-#list{gap:0;padding:0;margin:16px 12px;border-top:1px solid var(--rule);border-left:1px solid var(--rule);counter-reset:n}
-.card{counter-increment:n;background:rgba(25,22,19,.62);border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);border-radius:0;padding:10px;font-family:var(--mono);display:flex;flex-direction:column;justify-content:flex-start}
-.card::before{content:counter(n,decimal-leading-zero);font-size:10px;color:var(--mute);padding-bottom:8px}
-.card:hover{background:var(--coal)}.card:hover b{font-style:italic}
-.thumb{border-radius:0;flex:none;outline:1px solid var(--rule);margin-bottom:10px}
-.card b{font:400 20px/1.1 var(--serif);margin-bottom:8px}
-.card span{font-size:10px;color:var(--mute);border-top:1px solid var(--rule);padding-top:6px}
-button,select{font:12px var(--mono);background:transparent;color:var(--paper);border:1px solid var(--rule);border-radius:0;cursor:pointer}
-button:hover{border-color:var(--paper)}
-:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
-#soundBtn,#copyBtn{background:var(--paper);border-color:var(--paper);color:var(--ink)}
-#viewer{background:var(--grain),radial-gradient(120% 90% at 50% 40%,#29231d,#0f0d0b)}
-#bar{border-bottom:1px solid var(--rule)}
-#bar b{font:italic 400 24px/1.1 var(--serif)}
-#box{border:1px solid var(--rule);border-radius:0;box-shadow:0 24px 70px #000}
-#stage+#bar{position:relative;border-top:1px solid var(--rule);padding:18px 12px}
-#stage+#bar::before,#stage+#bar::after{content:"";position:absolute;left:0;right:0;height:7px;background:repeating-linear-gradient(90deg,var(--rule) 0 8px,transparent 8px 16px)}
-#stage+#bar::before{top:4px}#stage+#bar::after{bottom:4px}
-#sec{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
-#time{-webkit-appearance:none;appearance:none;height:28px;padding:0;border:0;background:repeating-linear-gradient(90deg,var(--mute) 0 1px,transparent 1px 10%) bottom/100% 10px no-repeat,linear-gradient(var(--rule),var(--rule)) center/100% 1px no-repeat}
-#time::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:28px;background:var(--amber)}
-#time::-moz-range-thumb{width:3px;height:28px;border:0;border-radius:0;background:var(--amber)}
-small{font-size:10px;color:var(--mute)}
-#viewer>small{padding-top:8px}
-#modal{background:rgba(12,10,9,.82)}
-#sheet{background:var(--grain),var(--coal);border:1px solid var(--paper);border-radius:0;padding:20px;max-height:100%;overflow:auto}
-#sheet>b{font:italic 400 30px/1 var(--serif)}
-#sheet label{font-size:11px;color:var(--mute);margin-top:6px}
-#sheet textarea,#sheet input{font-size:14px}
 </style></head><body>
-<header><h1>Preview 99 Style — tap satu, lihat animasinya</h1>
+<header><div id="topbar"><div id="lang"><button class="langBtn" id="langId">Indonesia</button><button class="langBtn" id="langEn">English</button></div><a id="gh" href="https://github.com/fandiplay/lemo-opuscar-plugin" target="_blank" rel="noopener">GitHub ↗</a></div><h1 id="title">Preview 99 Style — tap satu, lihat animasinya</h1>
 <input id="q" placeholder="Cari style… mis. border, macbook, senate"><div id="cats"></div></header>
 <div id="list"></div>
 <div id="viewer"><div id="bar"><button id="close">✕ Tutup</button><b id="name"></b>
-<select id="aspect" title="Format prompt"><option selected>16:9</option><option>9:16</option></select><button id="soundBtn">🔊 Nyalakan suara</button>
-<button id="promptBtn">Salin prompt</button><button data-t="0.25">Awal</button><button data-t="0.5">Tengah</button><button data-t="0.85">Akhir</button></div>
+<button id="soundBtn">Nyalakan suara</button>
+<button data-t="0.25" id="btnStart">Awal</button><button data-t="0.5" id="btnMid">Tengah</button><button data-t="0.85" id="btnEnd">Akhir</button></div>
 <div id="stage"><div id="box"><video id="frame" controls autoplay playsinline loop preload="auto" style="width:100%;height:100%;object-fit:contain;background:#000"></video></div></div>
+<div id="promptRow"><button id="promptBtn">Salin prompt</button></div>
 <div id="bar"><span id="sec">0.0s</span><input id="time" type="range" min="0" max="1000" value="500"></div>
-<div id="modal"><div id="sheet"><b>Buat prompt</b>
-<label>Cerita</label><textarea id="fCerita" rows="3" placeholder="mis. 3 negara kecil tersembunyi di dalam negara lain"></textarea>
-<label>Durasi (detik)</label><input id="fDurasi" type="number" min="5" max="300" value="30">
+<div id="modal"><div id="sheet"><b id="sheetTitle">Buat prompt</b>
+<label id="labelStory">Cerita</label><textarea id="fCerita" rows="3" placeholder="mis. 3 negara kecil tersembunyi di dalam negara lain"></textarea>
+<label id="labelDur">Durasi (detik)</label><input id="fDurasi" type="number" min="5" max="300" value="30">
 <label>Prompt</label><textarea id="fPrompt" rows="6" readonly></textarea>
 <div id="row"><button id="cancelBtn">Batal</button><button id="copyBtn">Salin</button></div>
 <small id="copied"></small></div></div>
-<small>Video demo resmi Lemo-Opuscar by Lemomo (LemoLab), CC BY 4.0. Geser slider buat lompat.</small></div>
+<small id="credit">Video demo resmi Lemo-Opuscar by Lemomo (LemoLab), CC BY 4.0. Geser slider buat lompat.</small></div>
 <script>
 const STYLES=[["caption-news", "Caption News"], ["newsreel", "1920s Newsreel"], ["countdown", "Live Countdown Split-screen"], ["city-symphony", "City Symphony"], ["visual-investigation", "Visual Investigation"], ["kino-montage", "Constructivist Montage"], ["telestrator", "Sports Telestrator"], ["news-package", "Broadcast News Package"], ["crayon-book", "Crayon Picture Book"], ["watercolor", "Watercolor Brush"], ["impasto", "Impasto Oil Painting"], ["urban-sketch", "Urban Sketch \u00b7 Pen & Wash"], ["colored-pencil", "Colored-Pencil Science Illustration"], ["one-line", "One-line Drawing"], ["whiteboard", "Whiteboard Explainer"], ["chalkboard", "Chalkboard"], ["sketchnote", "Sketchnote"], ["stick-explainer", "Stick-figure Explainer"], ["ipad-sketch", "Tablet Sketch Explainer"], ["marker-paper", "Marker on Paper"], ["ink-wash", "Chinese Ink Wash"], ["shadow-puppet", "Shadow Puppetry"], ["ukiyoe", "Ukiyo-e"], ["papercut-red", "Red Paper-cut"], ["paper-lantern", "Paper-cut Lightbox"], ["stained-glass", "Stained Glass"], ["gilded-illumination", "Gilded Illumination"], ["risograph", "Risograph Print"], ["halftone-dossier", "Halftone Dossier"], ["woodcut", "Woodcut Print"], ["engraving", "Copperplate Engraving"], ["silkscreen-poster", "Silkscreen Travel Poster"], ["printed-long-take", "Scratchboard Long Take"], ["pop-art", "Pop Art"], ["vintage-collage", "Vintage Engraving Collage"], ["swiss-motion", "Swiss Motion Graphics"], ["spy-titles", "60s Spy Title Sequence"], ["art-deco", "Art Deco"], ["pictogram-motion", "Pictogram Motion"], ["bauhaus-shapes", "Bauhaus Shapes"], ["flat-space-explainer", "Scale Zoom Explainer"], ["text-flash-cuts", "Text Flash Cuts \u2726"], ["silhouette-rhythm", "Silhouette Rhythm"], ["blueprint", "Blueprint"], ["iso-infographic", "Isometric Infographic"], ["teardown", "Exploded Teardown"], ["hardcore-info", "Line-Art Cutaway"], ["precise-mechanism", "Color-Coded Mechanism"], ["instruction-manual", "Instruction Manual Art"], ["pen-plotter", "Pen Plotter"], ["assembly-line-diagram", "Assembly-Line Diagram"], ["rubber-hose", "1930s Rubber Hose Cartoon"], ["cel-anime-80s", "80s Cel Anime"], ["scifi-toon", "Sci-Fi Sitcom Toon"], ["midcentury-toon", "Mid-century Cartoon"], ["comic-history", "Comic History Cartoon \u2726"], ["manga-panels", "Manga Panels \u2726"], ["pixel-rpg", "16-bit Pixel RPG"], ["hd-2d", "2.5D Pixel Art"], ["microgame", "Microgame Frenzy"], ["game-show", "Rhythm Game Show"], ["ascii-crt", "CRT ASCII Terminal"], ["silent-film", "1920s Silent Film"], ["backrooms", "Liminal Found Footage"], ["scratch-film", "Scratch Film"], ["double-exposure", "Double Exposure"], ["dark-keynote", "Dark Tech Keynote"], ["living-screencast", "Mascot Screencast"], ["hologram-hud", "Sci-fi Hologram HUD"], ["desktop-flythrough", "Tabletop App Flythrough"], ["spreadsheet", "Spreadsheet Film"], ["one-bit-dither", "1-bit Dither"], ["circuit-board", "Circuit Board"], ["firefly-pointillism", "Firefly Pointillism"], ["flow-field", "Flow-field Wind Lines"], ["oscilloscope-math", "Oscilloscope Math"], ["neon-tubes", "Neon Tubes"], ["brick-toy", "Brick Toy"], ["paper-popup", "Paper Pop-up Book"], ["tilt-shift", "Tilt-Shift Miniature"], ["lowpoly-island", "Low-poly Isometric Island"], ["glass-product", "Glass Product Render"], ["memphis-diorama", "Memphis Diorama"], ["isometric-picture-book", "Isometric People Scene"], ["crayon-world", "Crayon World 3D"], ["satellite-briefing", "Satellite Briefing"], ["briefing-board", "Engineering Briefing Board"], ["lidar-survey", "LiDAR Survey"], ["microscope", "Under the Microscope"], ["archive-lighttable", "Archive Light Table"], ["security-xray", "Security X-ray"], ["dark-documentary", "Radar Sweep Documentary"], ["thermal-camera", "Thermal Camera"], ["dataviz", "Data Storytelling"], ["white-model", "Projection-Mapped Model"], ["data-physical", "Data Physicalization"], ["transit-map", "Transit Map"], ["map-explainer", "3D Map Explainer"], ["pip-simulation", "Blob Simulation"]];
 const list=document.getElementById('list'),q=document.getElementById('q');
+const I18N={
+id:{title:'Preview 99 Style — tap satu, lihat animasinya',search:'Cari style… mis. crayon, impasto, news',all:'Semua',close:'✕ Tutup',sound:'Nyalakan suara',copyPrompt:'Salin prompt',start:'Awal',mid:'Tengah',end:'Akhir',demo:'video demo',noDemo:'Video demo tidak tersedia untuk style ini',credit:'Video demo resmi Lemo-Opuscar by Lemomo (LemoLab), CC BY 4.0. Geser slider buat lompat.',makePrompt:'Buat prompt',story:'Cerita',storyPh:'mis. bayi menangis di malam hari',duration:'Durasi (detik)',cancel:'Batal',copy:'Salin',copied:'Tersalin. Tempel di Claude.',storyFill:'[isi ceritamu]',seconds:'detik'},
+en:{title:'Preview 99 Styles — tap one, watch it move',search:'Search styles… e.g. crayon, impasto, news',all:'All',close:'✕ Close',sound:'Turn sound on',copyPrompt:'Copy prompt',start:'Start',mid:'Middle',end:'End',demo:'demo video',noDemo:'Demo video is not available for this style',credit:'Official Lemo-Opuscar demo video by Lemomo (LemoLab), CC BY 4.0. Drag the slider to jump.',makePrompt:'Create prompt',story:'Story',storyPh:'e.g. a baby crying at night',duration:'Duration (seconds)',cancel:'Cancel',copy:'Copy',copied:'Copied. Paste it into Claude.',storyFill:'[your story here]',seconds:'seconds'}};
+let lang=localStorage.getItem('lemo-lang')||'id';if(!I18N[lang])lang='id';
+const t=k=>I18N[lang][k];
 const CAT={"caption-news": "Edit & Documentary", "newsreel": "Edit & Documentary", "countdown": "Edit & Documentary", "city-symphony": "Edit & Documentary", "visual-investigation": "Edit & Documentary", "kino-montage": "Edit & Documentary", "telestrator": "Edit & Documentary", "news-package": "Edit & Documentary", "crayon-book": "Painting & Illustration", "watercolor": "Painting & Illustration", "impasto": "Painting & Illustration", "urban-sketch": "Painting & Illustration", "colored-pencil": "Painting & Illustration", "one-line": "Sketch & Board", "whiteboard": "Sketch & Board", "chalkboard": "Sketch & Board", "sketchnote": "Sketch & Board", "stick-explainer": "Sketch & Board", "ipad-sketch": "Sketch & Board", "marker-paper": "Sketch & Board", "ink-wash": "Traditional Crafts", "shadow-puppet": "Traditional Crafts", "ukiyoe": "Traditional Crafts", "papercut-red": "Traditional Crafts", "paper-lantern": "Traditional Crafts", "stained-glass": "Traditional Crafts", "gilded-illumination": "Traditional Crafts", "risograph": "Print & Printmaking", "halftone-dossier": "Print & Printmaking", "woodcut": "Print & Printmaking", "engraving": "Print & Printmaking", "silkscreen-poster": "Print & Printmaking", "printed-long-take": "Print & Printmaking", "pop-art": "Print & Printmaking", "vintage-collage": "Print & Printmaking", "swiss-motion": "Graphic & Type", "spy-titles": "Graphic & Type", "art-deco": "Graphic & Type", "pictogram-motion": "Graphic & Type", "bauhaus-shapes": "Graphic & Type", "flat-space-explainer": "Graphic & Type", "text-flash-cuts": "Graphic & Type", "silhouette-rhythm": "Graphic & Type", "blueprint": "Line Diagrams", "iso-infographic": "Line Diagrams", "teardown": "Line Diagrams", "hardcore-info": "Line Diagrams", "precise-mechanism": "Line Diagrams", "instruction-manual": "Line Diagrams", "pen-plotter": "Line Diagrams", "assembly-line-diagram": "Line Diagrams", "rubber-hose": "Cartoons", "cel-anime-80s": "Cartoons", "scifi-toon": "Cartoons", "midcentury-toon": "Cartoons", "comic-history": "Cartoons", "manga-panels": "Cartoons", "pixel-rpg": "Games", "hd-2d": "Games", "microgame": "Games", "game-show": "Games", "ascii-crt": "Film & Tape", "silent-film": "Film & Tape", "backrooms": "Film & Tape", "scratch-film": "Film & Tape", "double-exposure": "Film & Tape", "dark-keynote": "Screens & Interfaces", "living-screencast": "Screens & Interfaces", "hologram-hud": "Screens & Interfaces", "desktop-flythrough": "Screens & Interfaces", "spreadsheet": "Screens & Interfaces", "one-bit-dither": "Screens & Interfaces", "circuit-board": "Light & Lines", "firefly-pointillism": "Light & Lines", "flow-field": "Light & Lines", "oscilloscope-math": "Light & Lines", "neon-tubes": "Light & Lines", "brick-toy": "3D & Miniature", "paper-popup": "3D & Miniature", "tilt-shift": "3D & Miniature", "lowpoly-island": "3D & Miniature", "glass-product": "3D & Miniature", "memphis-diorama": "3D & Miniature", "isometric-picture-book": "3D & Miniature", "crayon-world": "3D & Miniature", "satellite-briefing": "Instruments & Evidence", "briefing-board": "Instruments & Evidence", "lidar-survey": "Instruments & Evidence", "microscope": "Instruments & Evidence", "archive-lighttable": "Instruments & Evidence", "security-xray": "Instruments & Evidence", "dark-documentary": "Instruments & Evidence", "thermal-camera": "Instruments & Evidence", "dataviz": "Data & Maps", "white-model": "Data & Maps", "data-physical": "Data & Maps", "transit-map": "Data & Maps", "map-explainer": "Data & Maps", "pip-simulation": "Data & Maps"};
 const NON3D=new Set(["cinema-code-diff", "cli-terminal-launch", "cyberpunk-glitch", "day30-challenge-tracker", "kinetic-stomp-drums", "old-vs-new-workflow", "prompt-to-profit-loop", "quantum-fluid-shader", "quiz-countdown-hook", "quote-highlighter-reel", "social-thread-viral", "spatial-command-k", "swiss-kinetic", "year-wrapped-recap"]);
 let activeCat='Semua';
 const catsEl=document.getElementById('cats');
-['Semua',...new Set(Object.values(CAT))].forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='Semua'?' on':'');b.textContent=c;b.onclick=()=>{activeCat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));draw()};catsEl.appendChild(b)});
+['Semua',...new Set(Object.values(CAT))].forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='Semua'?' on':'');b.dataset.cat=c;b.textContent=c==='Semua'?t('all'):c;b.onclick=()=>{activeCat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));draw()};catsEl.appendChild(b)});
 function draw(){const s=q.value.toLowerCase();list.innerHTML='';
  STYLES.forEach(([slug,title],idx)=>{if(activeCat!=='Semua'&&CAT[slug]!==activeCat)return;
   if(s&&!(slug+' '+title).toLowerCase().includes(s))return;
@@ -111,7 +73,7 @@ function draw(){const s=q.value.toLowerCase();list.innerHTML='';
   b.querySelector('span').textContent=slug;b.onclick=()=>open(slug,title);list.appendChild(b)})}
 q.oninput=draw;draw();
 const viewer=document.getElementById('viewer'),frame=document.getElementById('frame'),
-time=document.getElementById('time'),sec=document.getElementById('sec'),aspect=document.getElementById('aspect'),soundBtn=document.getElementById('soundBtn');
+time=document.getElementById('time'),sec=document.getElementById('sec'),soundBtn=document.getElementById('soundBtn');
 let slug='',dur=15,timer=0;
 function seek(){const t=dur*time.value/1000;sec.textContent=t.toFixed(1)+'s / '+dur.toFixed(1)+'s';
  try{frame.currentTime=t}catch(e){}}
@@ -122,28 +84,47 @@ viewer.addEventListener('pointerdown',()=>{if(frame.paused)playWithSound()});
 function load(){fit();soundBtn.style.display='none';
  frame.src='https://lemomo-ai.github.io/lemo-opuscar-films/'+slug+'.mp4';
  playWithSound();
- frame.onloadedmetadata=()=>{dur=frame.duration||15;sec.textContent='▶ 🔊 video demo · '+dur.toFixed(1)+'s';playWithSound()};
+ frame.onloadedmetadata=()=>{dur=frame.duration||15;sec.textContent='▶ '+t('demo')+' · '+dur.toFixed(1)+'s';playWithSound()};
  frame.oncanplay=playWithSound;
- frame.onerror=()=>{sec.textContent='Video demo tidak tersedia untuk style ini'}}
+ frame.onerror=()=>{sec.textContent=t('noDemo')}}
 function open(s,title){slug=s;document.getElementById('name').textContent=title+' · '+s;
  viewer.style.display='flex';time.value=500;load()}
 document.getElementById('close').onclick=()=>{viewer.style.display='none';frame.pause();frame.removeAttribute('src');frame.load()};
 const box=document.getElementById('box');
 function fit(){box.style.aspectRatio='16/9'}
 addEventListener('resize',fit)
-aspect.onchange=buildPrompt;
 time.oninput=seek;
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{time.value=b.dataset.t*1000;seek()});
 const modal=document.getElementById('modal'),fCerita=document.getElementById('fCerita'),
 fDurasi=document.getElementById('fDurasi'),fPrompt=document.getElementById('fPrompt'),
 copied=document.getElementById('copied');
-function buildPrompt(){fPrompt.value='/lemo-opuscar\nStyle: '+slug+'\nFormat: '+aspect.value+
- '\nCerita: '+(fCerita.value.trim()||'[isi cerita lo]')+'\nDurasi: '+(fDurasi.value||30)+' detik'}
+function buildPrompt(){fPrompt.value='/lemo-opuscar\nStyle: '+slug+'\nFormat: 16:9'+
+ '\n'+t('story')+': '+(fCerita.value.trim()||t('storyFill'))+'\n'+t('duration').replace(/ \(.*\)/,'')+': '+(fDurasi.value||30)+' '+t('seconds')}
 document.getElementById('promptBtn').onclick=()=>{copied.textContent='';buildPrompt();modal.style.display='flex'};
 fCerita.oninput=buildPrompt;fDurasi.oninput=buildPrompt;
 document.getElementById('cancelBtn').onclick=()=>modal.style.display='none';
 modal.onclick=e=>{if(e.target===modal)modal.style.display='none'};
 document.getElementById('copyBtn').onclick=async()=>{buildPrompt();
- try{await navigator.clipboard.writeText(fPrompt.value);copied.textContent='Tersalin. Tempel di Claude.'}
- catch(e){fPrompt.select();document.execCommand('copy');copied.textContent='Tersalin. Tempel di Claude.'}};
+ try{await navigator.clipboard.writeText(fPrompt.value);copied.textContent=t('copied')}
+ catch(e){fPrompt.select();document.execCommand('copy');copied.textContent=t('copied')}};
+function applyLang(){document.documentElement.lang=lang;
+ document.getElementById('title').textContent=t('title');q.placeholder=t('search');
+ document.getElementById('langId').classList.toggle('on',lang==='id');
+ document.getElementById('langEn').classList.toggle('on',lang==='en');
+ document.querySelectorAll('.chip').forEach(x=>{if(x.dataset.cat==='Semua')x.textContent=t('all')});
+ document.getElementById('close').textContent=t('close');soundBtn.textContent=t('sound');
+ document.getElementById('promptBtn').textContent=t('copyPrompt');
+ document.getElementById('btnStart').textContent=t('start');
+ document.getElementById('btnMid').textContent=t('mid');
+ document.getElementById('btnEnd').textContent=t('end');
+ document.getElementById('credit').textContent=t('credit');
+ document.getElementById('sheetTitle').textContent=t('makePrompt');
+ document.getElementById('labelStory').textContent=t('story');fCerita.placeholder=t('storyPh');
+ document.getElementById('labelDur').textContent=t('duration');
+ document.getElementById('cancelBtn').textContent=t('cancel');
+ document.getElementById('copyBtn').textContent=t('copy');
+ if(slug)buildPrompt()}
+document.getElementById('langId').onclick=()=>{lang='id';localStorage.setItem('lemo-lang',lang);applyLang()};
+document.getElementById('langEn').onclick=()=>{lang='en';localStorage.setItem('lemo-lang',lang);applyLang()};
+applyLang();
 </script></body></html>

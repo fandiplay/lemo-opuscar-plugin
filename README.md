@@ -8,6 +8,9 @@ minyak, komik, anime 80-an, gaya berita TV, papan tulis, dan banyak lagi.
 Lihat contoh semua gaya di sini:
 **https://fandiplay.github.io/lemo-opuscar-plugin/**
 
+Di halaman preview itu, bahasa tampilan bisa diganti **Indonesia / English**
+pakai tombol bahasa di bagian atas. Di sana juga ada link ke repo GitHub ini.
+
 > Panduan ini untuk **Claude di browser** (claude.ai). Tidak perlu bisa coding,
 > tidak perlu install apa-apa di HP/komputer kamu.
 
