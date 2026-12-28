@@ -1,139 +1,149 @@
-# Lemo-Opuscar — Bikin Video Animasi Pakai Claude
+**🇺🇸 EN** · [🇨🇳 简中](docs/i18n/README.zh-CN.md) · [🇯🇵 日本語](docs/i18n/README.ja.md) · [🇰🇷 한국어](docs/i18n/README.ko.md) · [🇫🇷 FR](docs/i18n/README.fr.md) · [🇧🇷 PT-BR](docs/i18n/README.pt-BR.md) · [🇹🇷 TR](docs/i18n/README.tr.md) · [🇮🇩 ID](docs/i18n/README.id.md) · [🇪🇸 ES](docs/i18n/README.es.md)
 
-Pilih gaya gambarnya, ceritakan idemu, Claude yang membuatkan videonya.
+# Lemo-Opuscar — Make Animated Videos with Claude
 
-Ada **99 gaya** yang bisa dipilih: gambar crayon anak, lukisan cat air, lukisan
-minyak, komik, anime 80-an, gaya berita TV, papan tulis, dan banyak lagi.
+Pick the art style, tell your idea, and Claude makes the video for you.
 
-Lihat contoh semua gaya di sini:
+There are **99 styles** to choose from: children's crayon drawings,
+watercolor paintings, oil paintings, comics, 80s anime, TV news style,
+chalkboards, and many more.
+
+See examples of all the styles here:
 **https://fandiplay.github.io/lemo-opuscar-plugin/**
 
-Di halaman preview itu, bahasa tampilan bisa diganti **Indonesia / English**
-pakai tombol bahasa di bagian atas. Di sana juga ada link ke repo GitHub ini.
+On that preview page, you can switch the interface language between
+**Indonesia / English** using the language buttons at the top. There is
+also a link to this GitHub repo there.
 
-> Panduan ini untuk **Claude di browser** (claude.ai). Tidak perlu bisa coding,
-> tidak perlu install apa-apa di HP/komputer kamu.
+> This guide is for **Claude in the browser** (claude.ai). You don't need
+> to know how to code, and you don't need to install anything on your
+> phone or computer.
 
 ---
 
-## Cara pakai (5 langkah)
+## How to use it (5 steps)
 
-### Langkah 1 — Pasang skill-nya di Claude (sekali saja)
+### Step 1 — Install the skill in Claude (one time only)
 
-1. Siapkan file skill-nya: **`lemo-opuscar.skill`** (file yang dibagikan bersama
-   panduan ini / dari komunitas).
-2. Buka **claude.ai**, masuk ke **Settings → Capabilities**, nyalakan
-   **Code execution and file creation** (di tampilan baru namanya
+1. Get the skill file ready: **`lemo-opuscar.skill`** (the file shared
+   together with this guide / from the community).
+2. Open **claude.ai**, go to **Settings → Capabilities**, and turn on
+   **Code execution and file creation** (in the new interface it's called
    **Create and edit files**).
-3. Buka **Customize → Skills**, tekan tombol **+**, pilih **Create skill**,
-   lalu **Upload a skill**.
-4. Pilih file `lemo-opuscar.skill`, lalu pastikan skill-nya **menyala (ON)**.
+3. Open **Customize → Skills**, press the **+** button, choose
+   **Create skill**, then **Upload a skill**.
+4. Select the `lemo-opuscar.skill` file, then make sure the skill is
+   **turned on (ON)**.
 
-Selesai. Skill ini sekarang nempel di akun Claude kamu.
+Done. This skill is now attached to your Claude account.
 
-### Langkah 2 — Minta video ke Claude
+### Step 2 — Ask Claude for a video
 
-Buka chat baru, lalu kirim pesan seperti ini (tinggal ganti isinya):
+Open a new chat, then send a message like this (just change the contents):
 
 ```text
 /lemo-opuscar
 Style: crayon-book
 Format: 9:16
-Cerita: Bayi yang lagi menangis di malam hari
-Durasi: 10 detik
+Story: A baby crying in the middle of the night
+Duration: 10 seconds
 ```
 
-- **Style** = gaya gambarnya. Lihat pilihan gaya di link preview di atas,
-  lalu tulis namanya. Bingung? Tulis saja `Style: pilihkan yang cocok`.
-- **Format** = `9:16` untuk video tegak (TikTok/Reels/Shorts),
-  `16:9` untuk video melebar (YouTube).
-- **Cerita** = ide videomu, satu kalimat saja cukup.
-- **Durasi** = kira-kira berapa detik videonya.
+- **Style** = the art style. Look at the style choices at the preview
+  link above, then write its name. Not sure? Just write
+  `Style: pick one that fits`.
+- **Format** = `9:16` for vertical video (TikTok/Reels/Shorts),
+  `16:9` for wide video (YouTube).
+- **Story** = your video idea, one sentence is enough.
+- **Duration** = roughly how many seconds the video should be.
 
-### Langkah 3 — Claude memberi teks narasi
+### Step 3 — Claude gives you the narration text
 
-Claude akan membalas dengan **teks narasi** (kata-kata yang akan diucapkan
-di video) dalam satu blok siap copy, plus gambaran adegannya.
+Claude will reply with the **narration text** (the words that will be
+spoken in the video) in one copy-ready block, plus a description of the
+scenes.
 
-Di tahap ini Claude memang berhenti dulu. Itu normal, bukan error.
+At this stage Claude does stop first. That's normal, not an error.
 
-### Langkah 4 — Buat suara narasinya (VO)
+### Step 4 — Make the narration voice (VO)
 
-1. Copy teks narasi dari Claude.
-2. Paste ke aplikasi/web **text-to-speech (TTS)** favoritmu.
-3. Generate, lalu download suaranya sebagai file **WAV atau MP3**.
+1. Copy the narration text from Claude.
+2. Paste it into your favorite **text-to-speech (TTS)** app/website.
+3. Generate it, then download the voice as a **WAV or MP3** file.
 
-Jangan mengubah teksnya diam-diam. Kalau kamu mengubah teks di TTS,
-nanti kirim teks versi barunya ke Claude.
+Don't quietly change the text. If you change the text in the TTS, send
+the new version of the text to Claude later.
 
-### Langkah 5 — Kirim balik ke Claude, terima videonya
+### Step 5 — Send it back to Claude, receive your video
 
-Di chat yang sama:
+In the same chat:
 
-1. Paste lagi teks narasinya.
-2. Lampirkan file suara (VO) yang tadi kamu download.
-3. Kirim.
+1. Paste the narration text again.
+2. Attach the voice (VO) file you downloaded earlier.
+3. Send it.
 
-Claude akan membuatkan adegannya, menunjukkan **gambar contoh (preview)**
-dulu untuk kamu setujui, lalu me-render jadi **file video MP4** yang bisa
-kamu download dan upload ke TikTok/Reels/YouTube.
+Claude will build the scenes, show you **preview images** first for your
+approval, then render it into an **MP4 video file** that you can download
+and upload to TikTok/Reels/YouTube.
 
-Catatan kecil: durasi video final mengikuti panjang suara VO kamu
-(ditambah sekitar 1 detik di akhir), jadi bisa sedikit beda dari durasi
-yang kamu minta di awal. Itu normal.
+Small note: the final video duration follows the length of your VO
+(plus about 1 second at the end), so it may differ slightly from the
+duration you asked for at the start. That's normal.
 
 ---
 
-## Contoh lain
+## More examples
 
 ```text
 /lemo-opuscar
 Style: impasto
 Format: 16:9
-Cerita: Kota kecil yang kehujanan, lalu matahari terbit
-Durasi: 20 detik
+Story: A small town in the rain, then the sun rises
+Duration: 20 seconds
 ```
 
 ```text
 /lemo-opuscar
-Style: pilihkan yang cocok
+Style: pick one that fits
 Format: 9:16
-Cerita: Kenapa langit berwarna biru, jelaskan untuk anak SD
-Durasi: 30 detik
+Story: Why is the sky blue? Explain it for elementary school kids
+Duration: 30 seconds
 ```
 
-Sudah punya teks narasi dan suara sendiri? Kirim keduanya sekalian di
-pesan pertama, tahap narasi akan dilewati.
+Already have your own narration text and voice? Send both together in
+your first message, and the narration stage will be skipped.
 
 ---
 
-## Kalau ada masalah
+## If something goes wrong
 
-- **Skill tidak muncul / tidak jalan** — pastikan **Code execution** menyala
-  (Langkah 1 nomor 2) dan skill-nya **ON** di Customize → Skills.
-  Lalu mulai chat baru.
-- **Upload skill gagal** — pastikan file yang diupload adalah
-  `lemo-opuscar.skill`, bukan file lain. Kalau kamu download dari GitHub
-  sebagai ZIP, nama folder di dalamnya harus `lemo-opuscar`.
-- **Claude berhenti setelah memberi narasi** — memang begitu alurnya.
-  Lanjutkan ke Langkah 4 dan 5.
-- **Hasilnya beda dari contoh gaya** — beberapa gaya aslinya memakai foto/
-  aset khusus, jadi hasil untuk ceritamu bisa sedikit berbeda. Minta Claude
-  revisi di chat yang sama, misalnya: "warnanya dibuat lebih cerah" atau
-  "adegan terakhir diganti bayi tersenyum".
-- **Claude bilang tidak bisa render** — minta file `scene.html`-nya dan
-  langkah render lokalnya. Jangan terima video kosong.
+- **The skill doesn't appear / doesn't work** — make sure **Code
+  execution** is turned on (Step 1, point 2) and the skill is **ON** in
+  Customize → Skills. Then start a new chat.
+- **Skill upload fails** — make sure the file you upload is
+  `lemo-opuscar.skill`, not another file. If you downloaded it from
+  GitHub as a ZIP, the folder inside it must be named `lemo-opuscar`.
+- **Claude stops after giving the narration** — that's how the flow
+  works. Continue to Steps 4 and 5.
+- **The result looks different from the style example** — some styles
+  originally use special photos/assets, so the result for your story may
+  look slightly different. Ask Claude to revise it in the same chat, for
+  example: "make the colors brighter" or "change the last scene to the
+  baby smiling".
+- **Claude says it can't render** — ask for the `scene.html` file and
+  the local rendering steps. Don't accept an empty video.
 
 ---
 
-## Lisensi (penting, versi singkat)
+## License (important, short version)
 
-- Video yang **kamu buat** pakai skill ini adalah milikmu, boleh dipakai
-  komersial.
-- Skill/paket ini sendiri **tidak boleh dijual lagi**. Panduan gaya di
-  dalamnya berlisensi CC BY-NC 4.0 dari Lemo-Opuscar by Lemomo (LemoLab).
-  Mau lisensi komersial? Hubungi lemomo.studio@gmail.com.
-- Detail lengkap: file `LICENSE` dan folder `LICENSES/` di repo ini.
+- Videos that **you make** with this skill are yours, and may be used
+  commercially.
+- This skill/package itself **must not be resold**. The style guides
+  inside it are licensed CC BY-NC 4.0 from Lemo-Opuscar by Lemomo
+  (LemoLab). Want a commercial license? Contact lemomo.studio@gmail.com.
+- Full details: the `LICENSE` file and the `LICENSES/` folder in this
+  repo.
 
-Sumber gaya: [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar)
-by Lemomo (LemoLab). Pengemasan plugin + alur VO: Arfan Arfandi.
+Style source: [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar)
+by Lemomo (LemoLab). Plugin packaging + VO workflow: Arfan Arfandi.
