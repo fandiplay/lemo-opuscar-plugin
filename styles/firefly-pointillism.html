@@ -1,0 +1,98 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>firefly-pointillism · firefly-pointillism</title>
+<!-- Style: firefly-pointillism | Demo digabung jadi satu file HTML; relasi antar file demo hidup via peta file tertanam di bawah.
+     Style guide (CC BY-NC 4.0, Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar):
+# Firefly Pointillism — Style Prompt
+
+> Thousands of soft, breathing points of light on black make up the people, animals, grass, moon, rain and words. The points are never created or destroyed: they scatter, fly off and gather somewhere else as something new, and that is how this style tells a story. A moving pointillist painting, or a summer night of fireflies.
+> References (grammar only): pointillism (Seurat: form out of discrete dots); Johansson's point-light walkers (1973: a few dots read as a person when the motion is right); photographic bokeh (out-of-focus points grow large and faint); the synchronous fireflies of the Great Smoky Mountains (a field flashing together). Copy no existing character design; a glowing deer or forest spirit is a common motif, keep it generic.
+
+## 1. Essence, and what it is not
+
+- **Black is more than half the frame.** All light comes from the points themselves: no ambient light, no gradient sky, no solid surfaces.
+- **Everything is the same kind of point.** Characters, grass, moon, stars, rain and titles come out of one renderer and differ only in colour, density and focus.
+- **Depth is size and blur.** In-focus points are small and sharp, out-of-focus points become large, faint discs. Particles pulling from blur to sharp *is* focusing, and focusing is how a form appears.
+- **Forms are outlines.** A character is a dotted silhouette (dense outline points, sparse fill), read through pose and action, never through a face.
+- **Conservation.** One pool of particles for the whole film; every point is always something (a river → a road → a crowd; falling snow → a city's windows → the title). This is what lets every transition flow instead of cut.
+
+Not a digital-rain, hologram or dark-keynote look (no cold blue, no wireframes, no tech); not a particle-logo reel (there are characters and a story); not a fluid gradient; not iron filings or hard pixels. The points are always round, soft and warm.
+
+## 2. Materials & rendering
+
+- **Splatting into five blur levels**: σ ≈ 1.0 / 2.1 / 4.8 / 10.5 / 23 px, rendered at 1 / 1 / ½ / ¼ / ⅛ resolution; each particle carries a fractional blur level and is split between the two neighbouring levels, so focus can be pulled continuously. Energy gain per level `[1, 1.55, 2.7, 5.2, 10] / res²`, so large bokeh is bigger and fainter at once.
+- **Halo**: each point puts ~16 % of its energy two levels up, so bright points glow.
+- **Exposure and tone**: linear light × exposure, `1 − exp(−x)`, gamma 2.2. Point cores burn towards white and the edges keep their hue.
+- **Motion blur**: a 180° shutter; each point is drawn as samples between its positions at the two ends of the shutter, so fast flight turns into light streaks by itself. Points that wrap around the frame (rain, flows) must not draw a streak across the screen.
+- **Grain**: very light, darker areas slightly more, plus 1–2 LSB dither against banding. Heavy grain multiplies the file size.
+- **Characters**: a 2D bone rig (tapered capsules and polygons). Points are bound to normalised local coordinates on each part, so poses, scale and mirroring never resample. Outline points that fall inside another part on the same or a nearer layer are dimmed to a few percent (union silhouette); without this the figure reads as a wireframe.
+- **Positions are functions of time**: every group has a state function per scene and transitions blend per particle with staggered delays. Any frame renders alone, in any order (parallel and reproducible). The particle count must be identical at every time.
+
+## 3. Colour logic
+
+Linear colours times brightness; the screen shows a mid tone and a burnt core for each.
+
+| Role | Linear | Mid tone | Core |
+|---|---|---|---|
+| Ground (top → bottom) | (.00016,.00034,.00052) → (.0003,.00062,.0004) | `#050708` → `#060907` | — |
+| Protagonist (exclusive) | (1.0, .74, .34) | `#B2A076` | `#F5ECC6` |
+| Companion (exclusive) | (.78, 1.0, .46) | `#A3B286` | `#EEF5D6` |
+| Fireflies, ambient lights | (.86, 1.0, .40) | `#A6B279` | `#F0F5C8` |
+| Landscape (ground cover, hills) | (.32,.62,.20) → (.62,.88,.30) | `#73965F` → `#96AA70` | — |
+| Weather (cloud, rain) | (.40,.54,.50) / (.66,.82,.74) | `#8A9893` | — |
+| Stars (cold) | (.86, .90, 1.0) | `#A6AAB2` | `#F0F2F5` |
+| Titles | (1.0, .90, .58) | `#B2AB92` | `#F5F2E2` |
+
+- One warm yellow-green family. **Each character owns one colour and keeps it through every transformation**: after a scatter and re-gathering, the audience recognises who is who by colour alone. Colours are never swapped.
+- Cold colour only for stars and rain, under 5 % of the frame. No pure white, no saturated red or blue.
+
+## 4. Type & subtitles
+
+- **Titles and credits are made of points**: the text is rendered to a mask and sampled on a jittered grid (not randomly), one particle per sample. A 140–170 px CJK title needs about 3,400 points, a 30–40 px Latin line about 800; sparser and the strokes stop reading. Once landed, the text holds absolutely still (sub-pixel shimmer only), with a short flash on landing. Place it in empty sky, left-aligned, never centred over a character, never on a plate.
+- **Subtitles** are plain type burned in (legibility first), a soft brush-like CJK face such as LXGW WenKai (OFL): Chinese ≈ 40 px in warm cream, English ≈ 28 px a little dimmer, centred at the bottom, no outline, no plate, only a faint glow of the same colour. Keep every subject above the subtitle band.
+
+## 5. Motion quality
+
+- 60 fps, every frame (no stepping). Particle paths are always curves: straight flight gets a rotation or scatter added.
+- **Breathing**: character points pulse slowly (± 22 %), and a few points are much brighter than the rest (pointillist sparkle). Fireflies are mostly dark: a narrow pulse, so only about a quarter are lit at any moment.
+- **Drift instead of physics**: a sum of slow sines (0.3–1.4 rad/s) for floating points; easing replaces damping (ease-out to land, smootherstep elsewhere).
+- **Performance**: big silhouette actions only (look up,
+-->
+</head><body>
+
+<script>
+const FILES={"FACTS.md": "# Facts in \u00abShine Back\u00bb\n\nThe film is a fable; two narration lines lean on real firefly behaviour. No numbers appear in the film.\n\n| Line in the film | Source | Note |\n|---|---|---|\n| \"On summer nights, a firefly's blink is a question.\" | U.S. National Park Service, Great Smoky Mountains National Park, *Synchronous Fireflies*: https://www.nps.gov/grsm/learn/nature/fireflies.htm \u2014 flashing serves \"attracting a mate\"; the light patterns \"help male and female fireflies of the same species identify one another\". General background: https://en.wikipedia.org/wiki/Firefly (light and courtship). | \"Question\" and \"answer\" are a poetic reading of courtship flashing, not a scientific description. |\n| \"When one answers, thousands blink back, all at once.\" | Same NPS page: *Photinus carolinus* \"is known as one of few species with the incredible ability to synchronize their flashing patterns\"; one theory is that males \"flash in unison to elicit a call-and-response interaction from the females\". | The page notes that the behaviour \"is not yet fully understood\". The film's \"thousands answering together\" is a dramatisation of synchronous flashing. |\n\nEverything else (the girl, the deer, the giant deer, the constellation) is invented.\n", "readcheck/index.html": "<!doctype html>\n<meta charset=\"utf-8\">\n<title>Firefly Pointillism \u00b7 on-screen text for readcheck</title>\n<!-- The film is drawn by film.py (Python). This page only lists the text the film draws, with the times and boxes\n     film.py uses (title_targets, title_st, T_TITLE0 / T_CRED0 in timeline.py), so core/render/readcheck.mjs can time it.\n     Subtitles are checked from the .srt, not here. -->\n<canvas id=\"c\" width=\"1920\" height=\"1080\"></canvas>\n<script>\nconst DUR = 50.6;\n// fully formed: every particle has landed (start + 0.3 s largest delay + flight time)\nconst TITLE_IN = 45.6 + 0.3 + 0.62, CRED_IN = 46.6 + 0.3 + 0.55;\nconst X = 232;\nconst T = [\n  {id: 'title-zh', text: '\u4f60\u4eae\uff0c\u6211\u5c31\u4eae', t0: TITLE_IN, x0: X, y0: 262 - 75, x1: X + 6 * 144, y1: 262 + 75},\n  {id: 'title-en', text: 'SHINE BACK', t0: TITLE_IN, x0: X + 6, y0: 372 - 24, x1: X + 6 + 420, y1: 372 + 24},\n  {id: 'style', text: 'Firefly Pointillism \u00b7 \u8424\u706b\u5149\u70b9', t0: CRED_IN, x0: X + 6, y0: 446 - 20, x1: X + 6 + 520, y1: 446 + 20},\n  {id: 'credit', text: 'LemoLab \u00d7 Claude Opus 5.5', t0: CRED_IN, x0: X + 6, y0: 494 - 20, x1: X + 6 + 470, y1: 494 + 20},\n];\nwindow.DUR = DUR;\nwindow.TEXTS = (t) => T.filter(e => t >= e.t0).map(({id, text, x0, y0, x1, y1}) => ({id, text, x0, y0, x1, y1}));\nconst g = document.getElementById('c').getContext('2d');\nwindow.render = (t) => { g.fillStyle = '#050708'; g.fillRect(0, 0, 1920, 1080); };\nwindow.READY = true;\n</script>\n", "timeline.json": "{\n \"dur\": 50.6,\n \"lines\": [\n  {\n   \"id\": \"v1_0\",\n   \"t\": 0.7,\n   \"d\": 1.164\n  },\n  {\n   \"id\": \"v1_1\",\n   \"t\": 2.2,\n   \"d\": 2.141\n  },\n  {\n   \"id\": \"v2_0\",\n   \"t\": 5.2,\n   \"d\": 1.201\n  },\n  {\n   \"id\": \"v2_1\",\n   \"t\": 6.75,\n   \"d\": 2.484\n  },\n  {\n   \"id\": \"v3_0\",\n   \"t\": 10.2,\n   \"d\": 2.475\n  },\n  {\n   \"id\": \"v4_0\",\n   \"t\": 16.4,\n   \"d\": 1.63\n  },\n  {\n   \"id\": \"v4_1\",\n   \"t\": 18.45,\n   \"d\": 1.673\n  },\n  {\n   \"id\": \"v5_0\",\n   \"t\": 22.2,\n   \"d\": 1.506\n  },\n  {\n   \"id\": \"v5_1\",\n   \"t\": 24.1,\n   \"d\": 1.743\n  },\n  {\n   \"id\": \"v6_0\",\n   \"t\": 28.6,\n   \"d\": 1.055\n  },\n  {\n   \"id\": \"v7_0\",\n   \"t\": 30.75,\n   \"d\": 1.271\n  },\n  {\n   \"id\": \"v7_1\",\n   \"t\": 32.4,\n   \"d\": 1.019\n  },\n  {\n   \"id\": \"v8_0\",\n   \"t\": 35.6,\n   \"d\": 1.938\n  },\n  {\n   \"id\": \"v9_0\",\n   \"t\": 42.4,\n   \"d\": 0.742\n  },\n  {\n   \"id\": \"v9_1\",\n   \"t\": 43.6,\n   \"d\": 1.855\n  }\n ],\n \"cues\": [\n  {\n   \"t0\": 0.58,\n   \"t1\": 4.991,\n   \"zh\": \"\u590f\u591c\u91cc\uff0c\u8424\u706b\u866b\u95ea\u4e00\u4e0b\uff0c\u5c31\u662f\u5728\u53d1\u95ee\u3002\",\n   \"en\": \"On summer nights, a firefly's blink is a question.\",\n   \"speech\": 3.641\n  },\n  {\n   \"t0\": 5.08,\n   \"t1\": 9.884,\n   \"zh\": \"\u6709\u4e00\u53ea\u56de\u7b54\uff0c\u6210\u5343\u4e0a\u4e07\u53ea\u5c31\u4e00\u8d77\u95ea\u56de\u6765\u3002\",\n   \"en\": \"When one answers, thousands blink back, all at once.\",\n   \"speech\": 4.034\n  },\n  {\n   \"t0\": 10.08,\n   \"t1\": 13.325,\n   \"zh\": \"\u90a3\u5929\u665a\u4e0a\uff0c\u56de\u7b54\u957f\u7740\u9e7f\u89d2\u3002\",\n   \"en\": \"That night, the answer had antlers.\",\n   \"speech\": 2.475\n  },\n  {\n   \"t0\": 16.28,\n   \"t1\": 20.773,\n   \"zh\": \"\u5b83\u9a6e\u7740\u5979\uff0c\u8d70\u51fa\u4e86\u5979\u8ba4\u5f97\u7684\u4e00\u5207\u3002\",\n   \"en\": \"It carried her past the edge of everything she knew.\",\n   \"speech\": 3.723\n  },\n  {\n   \"t0\": 22.08,\n   \"t1\": 26.493,\n   \"zh\": \"\u540e\u6765\u66b4\u98ce\u96e8\u6765\u4e86\uff0c\u6240\u6709\u7684\u5149\u90fd\u706d\u4e86\u3002\",\n   \"en\": \"Then the storm came, and every light went out.\",\n   \"speech\": 3.643\n  },\n  {\n   \"t0\": 28.48,\n   \"t1\": 30.38,\n   \"zh\": \"\u53ea\u5269\u4e0b\u4e00\u53ea\u3002\",\n   \"en\": \"Except for one.\",\n   \"speech\": 1.055\n  },\n  {\n   \"t0\": 30.63,\n   \"t1\": 34.069,\n   \"zh\": \"\u5979\u628a\u5b83\u9ad8\u9ad8\u4e3e\u8d77\uff0c\u95ee\u4e86\u4e00\u58f0\u3002\",\n   \"en\": \"So she held it up, and asked.\",\n   \"speech\": 2.669\n  },\n  {\n   \"t0\": 35.48,\n   \"t1\": 38.188,\n   \"zh\": \"\u6574\u7247\u9ed1\u591c\u90fd\u56de\u7b54\u4e86\u3002\",\n   \"en\": \"And the whole dark answered.\",\n   \"speech\": 1.938\n  },\n  {\n   \"t0\": 42.28,\n   \"t1\": 46.105,\n   \"zh\": \"\u4f60\u4eae\u4e00\u4e0b\uff0c\u5c31\u4f1a\u6709\u4eba\u4eae\u56de\u6765\u3002\",\n   \"en\": \"Shine, and someone will shine back.\",\n   \"speech\": 3.055\n  }\n ]\n}", "vo/lines.json": "[\n {\n  \"id\": \"v1_0\",\n  \"text\": \"On summer nights,\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.82\n },\n {\n  \"id\": \"v1_1\",\n  \"text\": \"a firefly's blink is a question.\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.82\n },\n {\n  \"id\": \"v2_0\",\n  \"text\": \"When one answers,\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.8\n },\n {\n  \"id\": \"v2_1\",\n  \"text\": \"thousands blink back, all at once.\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.8\n },\n {\n  \"id\": \"v3_0\",\n  \"text\": \"That night, the answer had antlers.\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.8\n },\n {\n  \"id\": \"v4_0\",\n  \"text\": \"It carried her past the edge\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.76\n },\n {\n  \"id\": \"v4_1\",\n  \"text\": \"of everything she knew.\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.76\n },\n {\n  \"id\": \"v5_0\",\n  \"text\": \"Then the storm came,\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.78\n },\n {\n  \"id\": \"v5_1\",\n  \"text\": \"and every light went out.\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.76\n },\n {\n  \"id\": \"v6_0\",\n  \"text\": \"Except for one.\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.84\n },\n {\n  \"id\": \"v7_0\",\n  \"text\": \"So she held it up,\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.76\n },\n {\n  \"id\": \"v7_1\",\n  \"text\": \"and asked.\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.76\n },\n {\n  \"id\": \"v8_0\",\n  \"text\": \"And the whole dark answered.\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.72\n },\n {\n  \"id\": \"v9_0\",\n  \"text\": \"Shine,\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.76\n },\n {\n  \"id\": \"v9_1\",\n  \"text\": \"and someone will shine back.\",\n  \"voice\": \"af_bella\",\n  \"speed\": 0.76\n }\n]", "vo/wav/dur.json": "{\n \"v1_0\": 1.164,\n \"v1_1\": 2.141,\n \"v2_0\": 1.201,\n \"v2_1\": 2.484,\n \"v3_0\": 2.475,\n \"v4_0\": 1.63,\n \"v4_1\": 1.673,\n \"v5_0\": 1.506,\n \"v5_1\": 1.743,\n \"v6_0\": 1.055,\n \"v7_0\": 1.271,\n \"v7_1\": 1.019,\n \"v8_0\": 1.938,\n \"v9_0\": 0.742,\n \"v9_1\": 1.855\n}", "vo/wav/words.json": "{\n\"v1_0\": [\n[\n\"On\",\n-0.6,\n0.18\n],\n[\n\"summer\",\n0.18,\n0.42\n],\n[\n\"nights\",\n0.42,\n0.78\n]\n],\n\"v1_1\": [\n[\n\"A\",\n-0.6,\n0.06\n],\n[\n\"firefly's\",\n0.06,\n0.82\n],\n[\n\"blink\",\n0.82,\n0.94\n],\n[\n\"is\",\n0.94,\n1.26\n],\n[\n\"a\",\n1.26,\n1.36\n],\n[\n\"question.\",\n1.36,\n1.74\n]\n],\n\"v2_0\": [\n[\n\"when\",\n-0.6,\n0.14\n],\n[\n\"one\",\n0.14,\n0.3\n],\n[\n\"answers.\",\n0.3,\n0.7\n]\n],\n\"v2_1\": [\n[\n\"thousands\",\n-0.6,\n0.48\n],\n[\n\"blink\",\n0.48,\n0.8\n],\n[\n\"back\",\n0.8,\n1.18\n],\n[\n\"all\",\n1.18,\n1.68\n],\n[\n\"at\",\n1.68,\n1.82\n],\n[\n\"once.\",\n1.82,\n2.1\n]\n],\n\"v3_0\": [\n[\n\"That\",\n-0.6,\n0.2\n],\n[\n\"night,\",\n0.2,\n0.5\n],\n[\n\"the\",\n0.86,\n0.94\n],\n[\n\"answer\",\n0.94,\n1.22\n],\n[\n\"had\",\n1.22,\n1.56\n],\n[\n\"antlers.\",\n1.56,\n2.1\n]\n],\n\"v4_0\": [\n[\n\"It\",\n-0.6,\n0.16\n],\n[\n\"carried\",\n0.16,\n0.5\n],\n[\n\"her\",\n0.5,\n0.7\n],\n[\n\"past\",\n0.7,\n0.96\n],\n[\n\"the\",\n0.96,\n1.2\n],\n[\n\"edge.\",\n1.2,\n1.38\n]\n],\n\"v4_1\": [\n[\n\"of\",\n-0.6,\n0.18\n],\n[\n\"everything\",\n0.18,\n0.56\n],\n[\n\"she\",\n0.56,\n1.06\n],\n[\n\"knew.\",\n1.06,\n1.36\n]\n],\n\"v5_0\": [\n[\n\"Then\",\n-0.6,\n0.2\n],\n[\n\"the\",\n0.2,\n0.36\n],\n[\n\"storm\",\n0.36,\n0.68\n],\n[\n\"came.\",\n0.68,\n1.18\n]\n],\n\"v5_1\": [\n[\n\"And\",\n-0.6,\n0.2\n],\n[\n\"every\",\n0.2,\n0.52\n],\n[\n\"light\",\n0.52,\n0.86\n],\n[\n\"went\",\n0.86,\n1.14\n],\n[\n\"out.\",\n1.14,\n1.42\n]\n],\n\"v6_0\": [\n[\n\"Except\",\n-0.6,\n0.3\n],\n[\n\"for\",\n0.3,\n0.58\n],\n[\n\"one.\",\n0.58,\n0.78\n]\n],\n\"v7_0\": [\n[\n\"So\",\n-0.6,\n0.2\n],\n[\n\"she\",\n0.2,\n0.4\n],\n[\n\"held\",\n0.4,\n0.64\n],\n[\n\"it\",\n0.64,\n0.84\n],\n[\n\"up.\",\n0.84,\n1.02\n]\n],\n\"v7_1\": [\n[\n\"And\",\n-0.6,\n0.26\n],\n[\n\"asked.\",\n0.26,\n0.6\n]\n],\n\"v8_0\": [\n[\n\"And\",\n-0.6,\n0.2\n],\n[\n\"the\",\n0.2,\n0.32\n],\n[\n\"whole\",\n0.32,\n0.52\n],\n[\n\"dark\",\n0.52,\n0.92\n],\n[\n\"answered.\",\n0.92,\n1.42\n]\n],\n\"v9_0\": [\n[\n\"Shine.\",\n-0.6,\n0.34\n]\n],\n\"v9_1\": [\n[\n\"And\",\n-0.6,\n0.12\n],\n[\n\"someone\",\n0.12,\n0.4\n],\n[\n\"will\",\n0.4,\n0.7\n],\n[\n\"shine\",\n0.7,\n0.98\n],\n[\n\"back.\",\n0.98,\n1.46\n]\n]\n}"},ENTRY="film.js";
+const _fetch=window.fetch.bind(window);
+window.fetch=async(u,o)=>{const k=String(u).replace(/^\.\//,'').split('?')[0];
+ if(k in FILES)return new Response(FILES[k],{headers:{'content-type':k.endsWith('.json')?'application/json':'text/plain'}});
+ return _fetch(u,o)};
+const urls={};
+function resolve(from,spec){
+ if(spec==='three')return new URL('../engine/three.module.js',location.href).href;
+ if(spec.startsWith('three/addons/'))return new URL('../engine/addons/'+spec.split('/').pop(),location.href).href;
+ if(spec.startsWith('/core/'))return new URL('..'+spec,location.href).href;
+ if(spec.startsWith('/'))return new URL('..'+spec,location.href).href;
+ const base=from.includes('/')?from.slice(0,from.lastIndexOf('/')+1):'';
+ const parts=(base+spec).split('/'),out=[];
+ for(const p of parts){if(p==='.'||p==='')continue;if(p==='..')out.pop();else out.push(p)}
+ let k=out.join('/');
+ if(!(k in FILES)){for(const c of [k+'.js',k+'/index.js',k+'.json'])if(c in FILES){k=c;break}}
+ return k;
+}
+function blobFor(k,seen){
+ if(urls[k])return urls[k];
+ if(!(k in FILES))return k;
+ seen=seen||new Set(); if(seen.has(k))return urls[k]||'data:text/javascript,export default {}';
+ seen.add(k);
+ let code=FILES[k];
+ if(k.endsWith('.json'))code='export default '+code+';';
+ code=code.replace(/(from\s*|import\s*\(\s*|import\s+)(['"])(\.[^'"]+|three(?:\/addons\/[^'"]+)?|\/core\/[^'"]+)\2/g,
+  (m,pre,q,spec)=>{const r=resolve(k,spec);const u=(r in FILES)?blobFor(r,seen):r;return pre+q+u+q});
+ const u=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+ urls[k]=u;return u;
+}
+for(const k in FILES)if(k.endsWith('.css')){const s=document.createElement('style');
+ s.textContent=FILES[k].replace(/url\([^)]*\)/g,'url()');document.head.appendChild(s)}
+const entryUrl=blobFor(ENTRY);
+const sc=document.createElement('script');sc.type='module';sc.src=entryUrl;document.body.appendChild(sc);
+</script>
+</body></html>
